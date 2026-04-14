@@ -1,6 +1,7 @@
 import express from "express";
 import routerEquipos from "./routes/routerEquipos.js";
 import cors from "cors";
+import "dotenv/config";
 
 const app = express();
 app.use(cors());
@@ -10,12 +11,12 @@ app.use(cors());
 app.use("/api/equipos", routerEquipos);
 
 app.get("/", (req, res) => {
+  res.send("Api de la remontada. Variable ejemplo: " + process.env.EJEMPLO);
   console.log("peticion recibida");
-  res.send("Hola mundo");
 });
 
 //Levantar servidor
-
-app.listen(3000, () => {
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
   console.log("Servidor corriendo en el puerto 3000");
 });
